@@ -638,7 +638,7 @@ export default defineConfig({
     // arrowParens: "always",
     // bracketSameLine: true,
     // bracketSpacing: true,
-    // endOfLine: "lf",
+    endOfLine: "lf",
     // jsxSingleQuote: false,
     // printWidth: 100,
     // quoteProps: "consistent",

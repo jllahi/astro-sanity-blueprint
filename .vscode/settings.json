@@ -1,6 +1,7 @@
 {
   "typescript.tsdk": "node_modules/typescript/lib",
   "files.autoSave": "onWindowChange",
+  "files.eol": "lf",
   "editor.tabSize": 2,
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
