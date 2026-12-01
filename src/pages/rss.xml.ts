@@ -6,7 +6,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
 import type { Post } from "@/sanity/types";
 
 export async function GET(context: APIContext) {
-  const entries = await getCollection("posts");
+  const entries = await getCollection("publishedPosts");
   const posts = entries.map(({ data }) => data as unknown as Post);
 
   return rss({

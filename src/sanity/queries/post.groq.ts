@@ -1,12 +1,5 @@
 import { defineQuery } from "groq";
 
-import { loadQuery } from "../load-query";
-import type {
-  QueryAllPostsResult,
-  QueryPostBySlugResult,
-  QuerySlugsAllPostsResult,
-} from "../types";
-
 // Groq queries
 
 export const queryAllPosts =
@@ -59,29 +52,3 @@ export const queryPostBySlug = defineQuery(`*[_type == "post" && slug.current ==
 				}
 			},
 		}`);
-
-// Load queries
-
-export async function getAllPosts() {
-  const { data: posts } = await loadQuery<QueryAllPostsResult>({
-    query: queryAllPosts,
-  });
-  return posts!;
-}
-
-export async function getSlugsAllPosts() {
-  const { data: posts } = await loadQuery<QuerySlugsAllPostsResult>({
-    query: querySlugsAllPosts,
-  });
-  return posts!;
-}
-
-export async function getPostBySlug(slug: string) {
-  const { data: post } = await loadQuery<QueryPostBySlugResult>({
-    query: queryPostBySlug,
-    params: {
-      slug,
-    },
-  });
-  return post!;
-}

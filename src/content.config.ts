@@ -19,7 +19,7 @@ type BlogPost = {
   lqip?: string | null;
 };
 
-const posts = defineCollection({
+const publishedPosts = defineCollection({
   loader: sanityLoader<BlogPost>({
     client: sanityClient,
     query: `*[_type == "post" && defined(slug.current)] | order(_createdAt desc) {
@@ -71,4 +71,4 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+export const collections = { publishedPosts };
