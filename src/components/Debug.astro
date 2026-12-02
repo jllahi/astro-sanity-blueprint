@@ -1,5 +1,8 @@
 {import.meta.env.MODE === "development" && (
-  <code>
-    <pre class="text-xs">{JSON.stringify(Astro.props, null, 2)}</pre>
-  </code>
+  <details class="max-w-full min-w-0 border border-gray-700 bg-black p-3 font-mono text-green-400">
+    <summary class="cursor-pointer select-none">Debug</summary>
+    <div class="max-w-full min-w-0 overflow-x-auto">
+      <pre class="m-0 w-max min-w-full text-xs whitespace-pre"><code>{JSON.stringify(Astro.props, null, 2)}</code></pre>
+    </div>
+  </details>
 )}
