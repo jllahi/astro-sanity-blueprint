@@ -74,9 +74,6 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
   },
-  scheduledPublishing: {
-    enabled: false,
-  },
   tasks: {
     enabled: false,
   },

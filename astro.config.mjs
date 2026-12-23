@@ -86,17 +86,17 @@ export default defineConfig({
     optimizeDeps: {
       // Vite does not reliably pre-bundle the CommonJS modules imported by Sanity's overlays.
       // These explicit entries follow Sanity's Astro Visual Editing setup guide.
-      include: [
-        "sanity/presentation",
-        "sanity/structure",
-        "react/compiler-runtime",
-        "react/jsx-runtime",
-        "lodash/isObject.js",
-        "lodash/groupBy.js",
-        "lodash/keyBy.js",
-        "lodash/partition.js",
-        "lodash/sortedIndex.js",
-      ],
+      // include: [
+      //   "sanity/presentation",
+      //   "sanity/structure",
+      //   "react/compiler-runtime",
+      //   "react/jsx-runtime",
+      //   "lodash/isObject.js",
+      //   "lodash/groupBy.js",
+      //   "lodash/keyBy.js",
+      //   "lodash/partition.js",
+      //   "lodash/sortedIndex.js",
+      // ],
       // Astro only scans `src/` for dependencies to pre-bundle, so the client
       // island shipped by `@sanity/astro` is never scanned. Its module graph
       // imports several CommonJS packages (`react-compiler-runtime`,
