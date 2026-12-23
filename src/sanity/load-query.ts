@@ -1,6 +1,7 @@
 // load-query.ts
 import type { QueryParams } from 'sanity'
 import { sanityClient } from 'sanity:client'
+import { visualEditingEnabled } from './visual-editing'
 
 /**
  * Preview (draft) mode.
@@ -19,7 +20,7 @@ if (previewRequested && import.meta.env.VERCEL_ENV === 'production') {
   )
 }
 
-export const previewEnabled = previewRequested
+export const previewEnabled = visualEditingEnabled
 
 const token = import.meta.env.SANITY_API_READ_TOKEN
 

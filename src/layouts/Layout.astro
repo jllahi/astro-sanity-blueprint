@@ -1,11 +1,12 @@
 ---
 import type { Props as SEOProps } from 'astro-seo'
-// import { VisualEditing } from '@sanity/astro/visual-editing'
+import { VisualEditing } from '@sanity/astro/visual-editing'
 import { ClientRouter } from 'astro:transitions'
 import Footer from '@/components/theme/Footer.astro'
 import Header from '@/components/theme/Header.astro'
 import Seo from '@/components/theme/Seo.astro'
 import { SITE_TITLE } from '@/consts'
+import { visualEditingEnabled } from '@/sanity/visual-editing'
 import '@/assets/styles/global.css'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/montserrat'
@@ -15,8 +16,6 @@ interface Props {
 }
 
 const { seo } = Astro.props
-
-// const visualEditingEnabled = import.meta.env.PUBLIC_SANITY_VISUAL_EDITING_ENABLED === 'true'
 ---
 
 <!doctype html>
@@ -44,6 +43,43 @@ const { seo } = Astro.props
       </main>
       <Footer />
     </div>
-    {/* <VisualEditing enabled={visualEditingEnabled} zIndex={1000} /> */}
+    {visualEditingEnabled && (
+      <>
+        <VisualEditing enabled zIndex={1000} />
+        <script is:inline>
+          // Astro's ClientRouter swaps <head> on every navigation and removes the
+          // <style data-styled> injected by styled-components for the Visual Editing
+          // overlay. styled-components keeps its CSSStyleSheet in memory and does not
+          // re-inject rules for already-mounted components, leaving the blue overlay
+          // unstyled after a transition. Keep the tag and its rules across swaps.
+          ;(() => {
+            if (window.__sanityStyledStylesPersist) return
+            window.__sanityStyledStylesPersist = true
+            let saved = []
+            document.addEventListener('astro:before-swap', () => {
+              saved = [...document.head.querySelectorAll('style[data-styled]')].map((el) => ({
+                el,
+                rules: [...(el.sheet?.cssRules ?? [])].map((rule) => rule.cssText),
+              }))
+            })
+            document.addEventListener('astro:after-swap', () => {
+              for (const { el, rules } of saved) {
+                if (!el.isConnected) document.head.appendChild(el)
+                const sheet = el.sheet
+                if (!sheet) continue
+                for (const rule of rules) {
+                  if (![...sheet.cssRules].some((r) => r.cssText === rule)) {
+                    try {
+                      sheet.insertRule(rule, sheet.cssRules.length)
+                    } catch {}
+                  }
+                }
+              }
+              saved = []
+            })
+          })()
+        </script>
+      </>
+    )}
   </body>
 </html>
