@@ -25,7 +25,8 @@
     ".gitignore": true,
     ".env.local": true,
     "src/env.d.ts": true,
-    ".gga": true
+    ".gga": true,
+    ".codegraph": true
   },
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
