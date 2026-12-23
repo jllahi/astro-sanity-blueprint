@@ -10,13 +10,14 @@ import metaTags from "astro-meta-tags";
 import { defineConfig } from "astro/config";
 // import { loadEnv } from 'vite'
 
+const vercelEnv = process.env.VERCEL_ENV ?? "";
+const isProduction = vercelEnv === "production";
+
 const sanityDataset =
   process.env.PUBLIC_SANITY_DATASET ||
   process.env.SANITY_STUDIO_DATASET ||
   process.env.SANITY_API_DATASET ||
-  (process.env.VERCEL_ENV === "production" || process.env.VERCEL_ENV === "preview"
-    ? "production"
-    : "development");
+  (isProduction || vercelEnv === "preview" ? "production" : "development");
 
 // Loading environment variables from .env files
 // https://docs.astro.build/en/guides/configuring-astro/#environment-variables
@@ -63,9 +64,13 @@ export default defineConfig({
       useCdn: true, // `false` if you want to ensure fresh data
       apiVersion: "2025-08-10", // Set to date of setup to use the latest API version
       studioBasePath: "/studio",
-      stega: {
-        studioUrl: "/studio",
-      },
+      ...(!isProduction
+        ? {
+            stega: {
+              studioUrl: "/studio",
+            },
+          }
+        : {}),
     }),
     metaTags(),
     sitemap({
@@ -85,6 +90,9 @@ export default defineConfig({
     // }),
   ],
   vite: {
+    define: {
+      "import.meta.env.PUBLIC_VERCEL_ENV": JSON.stringify(vercelEnv),
+    },
     plugins: [tailwindcss()],
     optimizeDeps: {
       // Vite does not reliably pre-bundle the CommonJS modules imported by Sanity's overlays.

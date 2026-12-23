@@ -24,6 +24,7 @@ import { structureTool } from "sanity/structure";
 import { schemaTypes } from "@/sanity/schemas";
 
 import { resolve } from "./src/sanity/resolve";
+import { visualEditingEnabled } from "./src/sanity/visual-editing";
 // import { loadEnv } from 'vite'
 // const env = loadEnv('', process.cwd(), 'PUBLIC')
 
@@ -65,9 +66,6 @@ const dataset =
       process.env.SANITY_API_DATASET ||
       process.env.PUBLIC_SANITY_DATASET)) ||
   (import.meta.env.PROD ? "production" : "development");
-
-// Preview/dev only. Vercel should also set PUBLIC_SANITY_VISUAL_EDITING_ENABLED=false for Production.
-const visualEditingEnabled = import.meta.env.PUBLIC_SANITY_VISUAL_EDITING_ENABLED === "true";
 
 export default defineConfig({
   name: "astro-sanity-blueprint",
