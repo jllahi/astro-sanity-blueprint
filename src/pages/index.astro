@@ -1,13 +1,14 @@
 ---
+import { getLiveCollection } from "astro:content";
+
 import NoPosts from "@/components/NoPosts.astro";
 import Card from "@/components/ui/Card.astro";
 import Welcome from "@/components/Welcome.astro";
 import Layout from "@/layouts/Layout.astro";
-import { getAllPosts } from "@/sanity/queries/post.groq";
 
-export const prerender = true;
-
-const posts = await getAllPosts();
+const { entries, error } = await getLiveCollection("posts");
+if (error) throw error;
+const posts = entries ?? [];
 // console.log('POSTS->', posts.length)
 ---
 
@@ -33,7 +34,7 @@ const posts = await getAllPosts();
     {posts.length > 0 ? (
       <div class="mt-6 space-y-12 border-t border-gray-200 pt-6">
         {posts.map((post) => (
-          <Card {post} />
+          <Card post={post.data} />
         ))}
       </div>
     ) : (

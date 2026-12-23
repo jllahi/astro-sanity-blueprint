@@ -4,17 +4,19 @@ import { existsSync, realpathSync } from "node:fs";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
-import sanity from "@sanity/astro";
+import sanity, { sanityImageService } from "@sanity/astro";
 import tailwindcss from "@tailwindcss/vite";
-import { imageService } from "@unpic/astro/service";
 import metaTags from "astro-meta-tags";
 import { defineConfig } from "astro/config";
 // import { loadEnv } from 'vite'
 
 const sanityDataset =
-  process.env.VERCEL_ENV === "production" || process.env.VERCEL_ENV === "preview"
+  process.env.PUBLIC_SANITY_DATASET ||
+  process.env.SANITY_STUDIO_DATASET ||
+  process.env.SANITY_API_DATASET ||
+  (process.env.VERCEL_ENV === "production" || process.env.VERCEL_ENV === "preview"
     ? "production"
-    : "development";
+    : "development");
 
 // Loading environment variables from .env files
 // https://docs.astro.build/en/guides/configuring-astro/#environment-variables
@@ -51,7 +53,7 @@ export default defineConfig({
   adapter: vercel(),
 
   image: {
-    service: imageService(),
+    service: sanityImageService(),
   },
   integrations: [
     react(),
@@ -85,6 +87,19 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
+      // Vite does not reliably pre-bundle the CommonJS modules imported by Sanity's overlays.
+      // These explicit entries follow Sanity's Astro Visual Editing setup guide.
+      // include: [
+      //   "sanity/presentation",
+      //   "sanity/structure",
+      //   "react/compiler-runtime",
+      //   "react/jsx-runtime",
+      //   "lodash/isObject.js",
+      //   "lodash/groupBy.js",
+      //   "lodash/keyBy.js",
+      //   "lodash/partition.js",
+      //   "lodash/sortedIndex.js",
+      // ],
       // Astro only scans `src/` for dependencies to pre-bundle, so the client
       // island shipped by `@sanity/astro` is never scanned. Its module graph
       // imports several CommonJS packages (`react-compiler-runtime`,
