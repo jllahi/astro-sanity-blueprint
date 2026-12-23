@@ -18,7 +18,9 @@ interface Props {
 
 const { seo } = Astro.props;
 
-const visualEditingEnabled = import.meta.env.PUBLIC_SANITY_VISUAL_EDITING_ENABLED === "true";
+const visualEditingEnabled =
+  import.meta.env.PUBLIC_SANITY_VISUAL_EDITING_ENABLED === "true" &&
+  process.env.VERCEL_ENV !== "production";
 ---
 
 <!doctype html>

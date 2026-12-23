@@ -66,6 +66,9 @@ const dataset =
       process.env.PUBLIC_SANITY_DATASET)) ||
   (import.meta.env.PROD ? "production" : "development");
 
+// Preview/dev only. Vercel should also set PUBLIC_SANITY_VISUAL_EDITING_ENABLED=false for Production.
+const visualEditingEnabled = import.meta.env.PUBLIC_SANITY_VISUAL_EDITING_ENABLED === "true";
+
 export default defineConfig({
   name: "astro-sanity-blueprint",
   title: "Astro Sanity Blueprint",
@@ -73,10 +76,14 @@ export default defineConfig({
   dataset,
   plugins: [
     structureTool(),
-    presentationTool({
-      resolve,
-      previewUrl: location.origin,
-    }),
+    ...(visualEditingEnabled
+      ? [
+          presentationTool({
+            resolve,
+            previewUrl: location.origin,
+          }),
+        ]
+      : []),
     unsplashImageAsset(),
     visionTool(),
     media(),
