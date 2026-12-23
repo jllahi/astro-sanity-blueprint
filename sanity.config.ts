@@ -54,11 +54,17 @@ import { schemaTypes } from '@/sanity/schemas'
 //   }
 // }
 
+const dataset =
+  import.meta.env.PUBLIC_SANITY_DATASET ||
+  import.meta.env.PUBLIC_SANITY_STUDIO_DATASET ||
+  import.meta.env.SANITY_STUDIO_DATASET ||
+  (import.meta.env.PROD ? 'production' : 'development')
+
 export default defineConfig({
   name: 'astro-sanity-blueprint',
   title: 'Astro Sanity Blueprint',
   projectId: '3q0ng9ao',
-  dataset: 'development',
+  dataset,
   plugins: [
     structureTool(),
     // presentationTool({

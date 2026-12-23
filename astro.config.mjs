@@ -1,4 +1,4 @@
-// import process from 'node:process'
+import process from 'node:process'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import vercel from '@astrojs/vercel'
@@ -9,6 +9,13 @@ import metaTags from 'astro-meta-tags'
 import robotsTxt from 'astro-robots-txt'
 import { defineConfig } from 'astro/config'
 import { previewRoutes } from './integrations/preview-routes.mjs'
+
+const vercelEnv = process.env.VERCEL_ENV ?? ''
+const sanityDataset =
+  process.env.PUBLIC_SANITY_DATASET ||
+  process.env.SANITY_STUDIO_DATASET ||
+  process.env.SANITY_API_DATASET ||
+  (vercelEnv === 'production' || vercelEnv === 'preview' ? 'production' : 'development')
 // import { loadEnv } from 'vite'
 
 // Loading environment variables from .env files
@@ -44,7 +51,7 @@ export default defineConfig({
     react(),
     sanity({
       projectId: '3q0ng9ao',
-      dataset: 'development',
+      dataset: sanityDataset,
       useCdn: true, // `false` if you want to ensure fresh data
       apiVersion: '2025-08-10', // Set to date of setup to use the latest API version
       studioBasePath: '/studio',
