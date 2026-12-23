@@ -1,21 +1,23 @@
 ---
-import type { Props as SEOProps } from 'astro-seo'
-import { VisualEditing } from '@sanity/astro/visual-editing'
-import { ClientRouter } from 'astro:transitions'
-import Footer from '@/components/theme/Footer.astro'
-import Header from '@/components/theme/Header.astro'
-import Seo from '@/components/theme/Seo.astro'
-import { SITE_TITLE } from '@/consts'
-import { visualEditingEnabled } from '@/sanity/visual-editing'
-import '@/assets/styles/global.css'
-import '@fontsource-variable/inter'
-import '@fontsource-variable/montserrat'
+import { VisualEditing } from "@sanity/astro/visual-editing";
+import type { Props as SEOProps } from "astro-seo";
+import { SEO } from "astro-seo";
+import { ClientRouter } from "astro:transitions";
+
+import Footer from "@/components/theme/Footer.astro";
+import Header from "@/components/theme/Header.astro";
+import { SITE_TITLE } from "@/consts";
+import { visualEditingEnabled } from "@/sanity/visual-editing";
+
+import "@/assets/styles/global.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/montserrat";
 
 interface Props {
-  seo?: SEOProps
+  seo?: SEOProps;
 }
 
-const { seo } = Astro.props
+const { seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -32,11 +34,11 @@ const { seo } = Astro.props
       title={SITE_TITLE}
       href={`${Astro.site}rss.xml`}
     />
-    <Seo seo={seo} />
+    <SEO {...seo} />
     <ClientRouter />
   </head>
   <body class="bg-color-white antialiased">
-    <div class="flex min-h-svh w-full flex-col items-center">
+    <div class="flex h-svh w-full flex-col items-center">
       <Header />
       <main class="container my-44 grid grow gap-12">
         <slot />
@@ -52,32 +54,32 @@ const { seo } = Astro.props
           // overlay. styled-components keeps its CSSStyleSheet in memory and does not
           // re-inject rules for already-mounted components, leaving the blue overlay
           // unstyled after a transition. Keep the tag and its rules across swaps.
-          ;(() => {
-            if (window.__sanityStyledStylesPersist) return
-            window.__sanityStyledStylesPersist = true
-            let saved = []
-            document.addEventListener('astro:before-swap', () => {
-              saved = [...document.head.querySelectorAll('style[data-styled]')].map((el) => ({
+          (() => {
+            if (window.__sanityStyledStylesPersist) return;
+            window.__sanityStyledStylesPersist = true;
+            let saved = [];
+            document.addEventListener("astro:before-swap", () => {
+              saved = [...document.head.querySelectorAll("style[data-styled]")].map((el) => ({
                 el,
                 rules: [...(el.sheet?.cssRules ?? [])].map((rule) => rule.cssText),
-              }))
-            })
-            document.addEventListener('astro:after-swap', () => {
+              }));
+            });
+            document.addEventListener("astro:after-swap", () => {
               for (const { el, rules } of saved) {
-                if (!el.isConnected) document.head.appendChild(el)
-                const sheet = el.sheet
-                if (!sheet) continue
+                if (!el.isConnected) document.head.appendChild(el);
+                const sheet = el.sheet;
+                if (!sheet) continue;
                 for (const rule of rules) {
                   if (![...sheet.cssRules].some((r) => r.cssText === rule)) {
                     try {
-                      sheet.insertRule(rule, sheet.cssRules.length)
+                      sheet.insertRule(rule, sheet.cssRules.length);
                     } catch {}
                   }
                 }
               }
-              saved = []
-            })
-          })()
+              saved = [];
+            });
+          })();
         </script>
       </>
     )}

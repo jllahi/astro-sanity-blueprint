@@ -3,6 +3,13 @@
 // const dataset =
 //   import.meta.env.PUBLIC_SANITY_STUDIO_DATASET! || import.meta.env.PUBLIC_SANITY_DATASET!
 
+import { visionTool } from "@sanity/vision";
+import { defineConfig } from "sanity";
+import { unsplashImageAsset } from "sanity-plugin-asset-source-unsplash";
+import { media } from "sanity-plugin-media";
+import { presentationTool } from "sanity/presentation";
+import { structureTool } from "sanity/structure";
+
 // Feel free to remove this check if you don't need it
 // if (!projectId || !dataset) {
 //   throw new Error(
@@ -14,15 +21,11 @@
 //   )
 // }
 // import process from 'node:process'
-import { schemaTypes } from '@/sanity/schemas'
-import { visionTool } from '@sanity/vision'
-import { defineConfig } from 'sanity'
-import { unsplashImageAsset } from 'sanity-plugin-asset-source-unsplash'
-import { media } from 'sanity-plugin-media'
-import { presentationTool } from 'sanity/presentation'
-import { structureTool } from 'sanity/structure'
-import { resolve } from './src/sanity/resolve'
-import { visualEditingEnabled } from './src/sanity/visual-editing'
+import { schemaTypes } from "@/sanity/schemas";
+
+import { resolve } from "./src/sanity/resolve";
+import { visualEditingEnabled } from "./src/sanity/visual-editing";
+// import { loadEnv } from 'vite'
 // const env = loadEnv('', process.cwd(), 'PUBLIC')
 
 // Different environments use different variables
@@ -58,12 +61,16 @@ const dataset =
   import.meta.env.PUBLIC_SANITY_DATASET ||
   import.meta.env.PUBLIC_SANITY_STUDIO_DATASET ||
   import.meta.env.SANITY_STUDIO_DATASET ||
-  (import.meta.env.PROD ? 'production' : 'development')
+  (typeof process !== "undefined" &&
+    (process.env.SANITY_STUDIO_DATASET ||
+      process.env.SANITY_API_DATASET ||
+      process.env.PUBLIC_SANITY_DATASET)) ||
+  (import.meta.env.PROD ? "production" : "development");
 
 export default defineConfig({
-  name: 'astro-sanity-blueprint',
-  title: 'Astro Sanity Blueprint',
-  projectId: '3q0ng9ao',
+  name: "astro-sanity-blueprint",
+  title: "Astro Sanity Blueprint",
+  projectId: "3q0ng9ao",
   dataset,
   plugins: [
     structureTool(),
@@ -82,13 +89,13 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
   },
-  scheduledPublishing: {
-    enabled: false,
-  },
   tasks: {
     enabled: false,
   },
   releases: {
-    enabled: false
-  }
-})
+    enabled: false,
+  },
+  scheduledDrafts: {
+    enabled: false,
+  },
+});

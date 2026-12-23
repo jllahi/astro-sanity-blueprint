@@ -15,7 +15,6 @@ yarn-error.log*
 pnpm-debug.log*
 
 # environment variables
-.env
 .env.local
 .env.production
 .env*.local
@@ -26,5 +25,5 @@ pnpm-debug.log*
 # Typescript
 *.tsbuildinfo
 
-# AI
+# IA
 .atl/
