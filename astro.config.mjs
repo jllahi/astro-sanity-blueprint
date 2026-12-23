@@ -11,9 +11,12 @@ import { defineConfig } from "astro/config";
 // import { loadEnv } from 'vite'
 
 const sanityDataset =
-  process.env.VERCEL_ENV === "production" || process.env.VERCEL_ENV === "preview"
+  process.env.PUBLIC_SANITY_DATASET ||
+  process.env.SANITY_STUDIO_DATASET ||
+  process.env.SANITY_API_DATASET ||
+  (process.env.VERCEL_ENV === "production" || process.env.VERCEL_ENV === "preview"
     ? "production"
-    : "development";
+    : "development");
 
 // Loading environment variables from .env files
 // https://docs.astro.build/en/guides/configuring-astro/#environment-variables

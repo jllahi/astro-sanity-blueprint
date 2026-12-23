@@ -56,11 +56,21 @@ import { resolve } from "./src/sanity/resolve";
 //   }
 // }
 
+const dataset =
+  import.meta.env.PUBLIC_SANITY_DATASET ||
+  import.meta.env.PUBLIC_SANITY_STUDIO_DATASET ||
+  import.meta.env.SANITY_STUDIO_DATASET ||
+  (typeof process !== "undefined" &&
+    (process.env.SANITY_STUDIO_DATASET ||
+      process.env.SANITY_API_DATASET ||
+      process.env.PUBLIC_SANITY_DATASET)) ||
+  (import.meta.env.PROD ? "production" : "development");
+
 export default defineConfig({
   name: "astro-sanity-blueprint",
   title: "Astro Sanity Blueprint",
   projectId: "3q0ng9ao",
-  dataset: "development",
+  dataset,
   plugins: [
     structureTool(),
     presentationTool({
